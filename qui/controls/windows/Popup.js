@@ -96,6 +96,16 @@ define('qui/controls/windows/Popup', needle, function(
             maxWidth: 900,	// {integer} [optional]max width of the window
             maxHeight: 600,	// {integer} [optional]max height of the window
             autoresize: false, // Fit the content height; maxHeight: false limits it only to the viewport
+            /**
+             * With autoresize enabled, keep the displayed height when the spare space
+             * is at most this many CSS pixels. A larger decrease fits the content
+             * exactly. Growth, maxHeight and the viewport limit still apply.
+             * Use this when a loading placeholder is slightly taller than the final
+             * form. Set it back to 0 before a view change to resume normal shrinking.
+             * @type {number}
+             * @default 0
+             */
+            autoResizeShrinkTolerance: 0,
             content: false,	// {string} [optional] content of the window
             icon: false,	// {false|string} [optional] icon of the window
             title: false,	// {false|string} [optional] title of the window
@@ -944,7 +954,16 @@ define('qui/controls/windows/Popup', needle, function(
                 const contentHeight = this.$Content.getBoundingClientRect().height +
                     this.$Title.getBoundingClientRect().height + this.$Buttons.getBoundingClientRect().height;
 
-                height = Math.min(height, Math.ceil(contentHeight + frameHeight));
+                let targetHeight = Math.ceil(contentHeight + frameHeight);
+                const tolerance = this.getAttribute('autoResizeShrinkTolerance');
+                if (tolerance > 0) {
+                    const currentHeight = this.$Elm.getBoundingClientRect().height;
+                    const spareHeight = currentHeight - targetHeight;
+                    if (spareHeight > 0 && spareHeight <= tolerance) {
+                        targetHeight = currentHeight;
+                    }
+                }
+                height = Math.min(height, targetHeight);
 
                 if (this.getAttribute('maxHeight') === false) {
                     return height;
@@ -996,7 +1015,7 @@ define('qui/controls/windows/Popup', needle, function(
 
                 const height = this.getOpeningHeight();
 
-                if (Math.abs(this.$Elm.getBoundingClientRect().height - height) > 1) {
+                if (Math.abs(this.$Elm.getBoundingClientRect().height - height) >= 1) {
                     this.resize();
                 }
             });

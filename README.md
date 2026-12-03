@@ -154,6 +154,10 @@ continues to follow `maxWidth`. A numeric `maxHeight` still caps the height;
 `maxHeight: false` with `autoresize: true` allows growth up to the viewport height.
 Overflowing content scrolls while the title and button bar remain visible.
 
+`autoResizeShrinkTolerance` defaults to `0` CSS pixels. With a value of `50`,
+an auto-sized popup keeps its height when the content shrinks by up to 50 pixels
+from the displayed height. Growth, the viewport limit and `maxHeight` still apply.
+
 `ResizeObserver` detects changes to the content, including AJAX-loaded controls,
 images and removed elements. `setContent()`, `refresh()` and `resize()` also
 recalculate the height. Observers are disconnected when the window closes or is

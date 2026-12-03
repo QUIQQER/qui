@@ -72,6 +72,29 @@ describe('qui/controls/windows/Popup autoresize', function() {
         await waitFor(() => Math.abs(height() - initialHeight) <= 1);
     });
 
+    it('tolerates only small decreases from the displayed height until reset', async function() {
+        await open({content: content(100), autoResizeShrinkTolerance: 50});
+        const initial = height();
+        Win.setContent(content(50));
+        expect(Win.getOpeningHeight()).toBe(initial);
+        Win.setContent(content(49));
+        await waitFor(() => height() === initial - 51);
+        Win.setContent(content(50));
+        await waitFor(() => height() === initial - 50);
+        Win.setAttribute('autoResizeShrinkTolerance', 0);
+        Win.setContent(content(49));
+        await waitFor(() => height() === initial - 51);
+    });
+
+    it('fits a fractional content increase without leaving a one-pixel scrollbar', async function() {
+        await open({content: content(50)});
+        const scroll = Win.getContent().parentElement;
+        const initialHeight = scroll.clientHeight;
+        Win.getContent().querySelector('[data-name="test-content"]').style.height = '50.75px';
+        await waitFor(() => scroll.clientHeight === initialHeight + 1);
+        expect(scroll.scrollHeight).toBe(scroll.clientHeight);
+    });
+
     it('reacts to an image gaining its intrinsic height after loading', async function() {
         await open({content: content(30)});
         const initialHeight = height();
