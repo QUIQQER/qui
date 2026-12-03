@@ -47,6 +47,15 @@ describe('qui/controls/windows/Popup autoresize', function() {
         }
     });
 
+    it('does not deliver a late open event after cancellation', async function() {
+        let opened = false;
+        Win = new Popup({events: {onOpen: () => { opened = true; }}});
+        const opening = Win.open();
+        await Win.close();
+        await opening;
+        expect(opened).toBe(false);
+    });
+
     it('preserves the fixed height and DOM structure when disabled', async function() {
         await open({autoresize: false, maxHeight: 300, content: content(30)});
         expect(Math.round(height())).toBe(Math.min(300, window.innerHeight));
@@ -70,6 +79,29 @@ describe('qui/controls/windows/Popup autoresize', function() {
         await waitFor(() => Math.abs(height() - initialHeight - 180) <= 1);
         Extra.remove();
         await waitFor(() => Math.abs(height() - initialHeight) <= 1);
+    });
+
+    it('tolerates only small decreases from the displayed height until reset', async function() {
+        await open({content: content(100), autoResizeShrinkTolerance: 50});
+        const initial = height();
+        Win.setContent(content(50));
+        expect(Win.getOpeningHeight()).toBe(initial);
+        Win.setContent(content(49));
+        await waitFor(() => height() === initial - 51);
+        Win.setContent(content(50));
+        await waitFor(() => height() === initial - 50);
+        Win.setAttribute('autoResizeShrinkTolerance', 0);
+        Win.setContent(content(49));
+        await waitFor(() => height() === initial - 51);
+    });
+
+    it('fits a fractional content increase without leaving a one-pixel scrollbar', async function() {
+        await open({content: content(50)});
+        const scroll = Win.getContent().parentElement;
+        const initialHeight = scroll.clientHeight;
+        Win.getContent().querySelector('[data-name="test-content"]').style.height = '50.75px';
+        await waitFor(() => scroll.clientHeight === initialHeight + 1);
+        expect(scroll.scrollHeight).toBe(scroll.clientHeight);
     });
 
     it('reacts to an image gaining its intrinsic height after loading', async function() {

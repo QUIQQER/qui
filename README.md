@@ -154,6 +154,10 @@ continues to follow `maxWidth`. A numeric `maxHeight` still caps the height;
 `maxHeight: false` with `autoresize: true` allows growth up to the viewport height.
 Overflowing content scrolls while the title and button bar remain visible.
 
+`autoResizeShrinkTolerance` defaults to `0` CSS pixels. With a value of `50`,
+an auto-sized popup keeps its height when the content shrinks by up to 50 pixels
+from the displayed height. Growth, the viewport limit and `maxHeight` still apply.
+
 `ResizeObserver` detects changes to the content, including AJAX-loaded controls,
 images and removed elements. `setContent()`, `refresh()` and `resize()` also
 recalculate the height. Observers are disconnected when the window closes or is
@@ -216,6 +220,12 @@ After changing the selector at runtime, or changing external styles without a
 DOM or size change, call `refreshCloseButtonPosition()` to request a new scan.
 Browsers without `ResizeObserver` still react to DOM changes, loaded media and
 window resize events; call this method for other layout changes in those browsers.
+
+## Action and selection menus
+
+Use [the accessible menu](qui/controls/menu/Menu.md) for new dropdowns and
+context actions. The [example](examples/controls/menu/index.html) covers
+HTML buttons, QUI buttons and context clicks.
 
 ## Complete example
 
