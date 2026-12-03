@@ -1,0 +1,64 @@
+.demo-navigations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: .75rem;
+}
+
+.demo-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .5rem .75rem .5rem 1rem;
+    border: 1px solid color-mix(in srgb, CanvasText 22%, Canvas);
+    border-radius: 2rem;
+}
+.demo-nav > a { margin-inline-start: auto; color: inherit; }
+.demo-avatar {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: light-dark(#294c6b, #bad7ed);
+    color: light-dark(white, #162e41);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+.demo-avatar img, .demo-identity img { border-radius: 50%; }
+.demo-account-menu, .demo-guest-menu, .demo-approval-menu { --qui-popover-width: 17rem; }
+.demo-account-menu, .demo-guest-menu { --qui-popover-gap: calc(.5rem + 7px); }
+.demo-result:empty { display: none; }
+.demo-identity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem;
+    padding: .5rem .5rem .75rem;
+    overflow-wrap: anywhere;
+}
+.demo-identity .text-muted {
+    display: block;
+    color: var(--qui-colors-text-muted, light-dark(#586575, #bac4ce));
+}
+.demo-guest-menu .demo-login {
+    justify-content: center;
+    background: light-dark(#294c6b, #bad7ed);
+    color: light-dark(white, #162e41);
+    font-weight: 600;
+}
+.demo-guest-menu .demo-login:is(:hover, :focus-visible) {
+    background: light-dark(#19374f, #d6eaff);
+    color: light-dark(white, #162e41);
+}
+.demo-guest-menu .qui-menu__action-group { padding: var(--_popover-item-padding); }
+.demo-approval {
+    display: grid;
+    gap: .25rem;
+    padding: .75rem;
+    border-inline-start: .25rem solid light-dark(#426d5a, #9bc9ac);
+    background: light-dark(#eaf2ed, #23392d);
+    color: light-dark(#1f3a2a, #e1efe6);
+}
+.demo-approval progress { display: block; width: 100%; accent-color: light-dark(#426d5a, #9bc9ac); }

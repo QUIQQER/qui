@@ -1,0 +1,101 @@
+/**
+ * Popover defaults resolve on each surface so local button, color and theme
+ * overrides are respected. Public --qui-popover-* hooks take precedence over
+ * --theme--qui-popover-* hooks; --_popover-* variables are internal.
+ */
+.qui-popover {
+    --_popover-surface: var(--qui-colors-surface, light-dark(#fff, #20252c));
+    --_popover-raised-surface: light-dark(var(--_popover-surface), color-mix(in srgb, var(--_popover-surface) 92%, var(--_popover-color)));
+    --_popover-bgColor: var(--qui-popover-bgColor, var(--theme--qui-popover-bgColor, var(--_popover-raised-surface)));
+    --_popover-color: var(--qui-popover-color, var(--theme--qui-popover-color, var(--qui-colors-text, light-dark(#282b30, #edf0f5))));
+    --_popover-borderColor: var(--qui-popover-borderColor, var(--theme--qui-popover-borderColor, var(--qui-border-color, light-dark(#d5d7da, #555e69))));
+    --_popover-borderWidth: var(--qui-popover-borderWidth, var(--theme--qui-popover-borderWidth, var(--qui-border-width, 1px)));
+    --_popover-borderStyle: var(--qui-popover-borderStyle, var(--theme--qui-popover-borderStyle, var(--qui-border-style, solid)));
+    --_popover-borderRadius: var(--qui-popover-borderRadius, var(--theme--qui-popover-borderRadius, var(--qui-radius-md, 0.75rem)));
+    --_popover-shadow: var(--qui-popover-shadow, var(--theme--qui-popover-shadow, var(--qui-shadow-md, 0 8px 24px light-dark(rgb(0 0 0 / 13%), rgb(0 0 0 / 40%)), 0 2px 6px light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 20%)))));
+    --_popover-padding: var(--qui-popover-padding, var(--theme--qui-popover-padding, 0.75rem));
+    --_popover-gap: var(--qui-popover-row-gap, var(--theme--qui-popover-row-gap, 0.25rem));
+    --_popover-item-borderRadius: var(--qui-popover-item-borderRadius, var(--theme--qui-popover-item-borderRadius, var(--qui-btn-borderRadius, 0.375rem)));
+    --_popover-item-padding: var(--qui-popover-item-padding, var(--theme--qui-popover-item-padding, 0.5rem 0.875rem));
+    --_popover-item-gap: var(--qui-popover-item-gap, var(--theme--qui-popover-item-gap, 0.75rem));
+    --_popover-item-bgColor--hover: var(--qui-popover-item-bgColor--hover, var(--theme--qui-popover-item-bgColor--hover, var(--qui-colors-surface-subtle, light-dark(#eff1f4, #3b434e))));
+    --_popover-focus-color: var(--qui-popover-focus-color, var(--theme--qui-popover-focus-color, var(--qui-colors-focus-ring, var(--qui-colors-primary, light-dark(#456484, #a3bfdc)))));
+    --_popover-item-fontWeight--selected: var(--qui-popover-item-fontWeight--selected, var(--theme--qui-popover-item-fontWeight--selected, 600));
+}
+
+/**
+ * Popover appearance only. The caller owns positioning, opening, keyboard
+ * interaction and appropriate semantics (a popover is not always a menu).
+ */
+.qui-popover {
+    box-sizing: border-box;
+    padding: var(--_popover-padding);
+    color: var(--_popover-color);
+    font-size: var(--qui-fs-body, 1rem);
+    background-color: var(--_popover-bgColor);
+    border: var(--_popover-borderWidth) var(--_popover-borderStyle) var(--_popover-borderColor);
+    border-radius: var(--_popover-borderRadius);
+    box-shadow: var(--_popover-shadow);
+}
+
+.qui-popover--menu {
+    flex-direction: column;
+    gap: var(--_popover-gap);
+    font-size: var(--qui-fs-sm, 0.875rem);
+}
+
+/* Keep native popovers hidden until the browser opens them. */
+.qui-popover--menu:not([popover]) { display: flex; }
+.qui-popover--menu:popover-open {
+    display: flex;
+}
+
+.qui-popover__item:where(:not(.qui-popover__text-link)) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--_popover-item-gap);
+    width: 100%;
+    padding: var(--_popover-item-padding);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: none;
+    border: none;
+    border-radius: var(--_popover-item-borderRadius);
+    cursor: pointer;
+}
+
+.qui-popover__item:where(:not([aria-disabled="true"], .qui-popover__text-link)):is(:hover, :focus-visible) {
+    background-color: var(--_popover-item-bgColor--hover);
+}
+
+.qui-popover__item:focus-visible {
+    outline: 2px solid var(--_popover-focus-color);
+    outline-offset: -2px;
+}
+
+.qui-popover__text-link:focus-visible { outline-offset: 2px; }
+
+.qui-popover__item[aria-checked="true"] {
+    font-weight: var(--_popover-item-fontWeight--selected);
+}
+
+.qui-popover__item .qui-popover__icon {
+    flex-shrink: 0;
+    width: 1.125em;
+    height: 1.125em;
+}
+
+.qui-popover__indicator {
+    margin-inline-start: auto;
+    visibility: hidden;
+}
+
+.qui-popover__item[aria-checked="true"] .qui-popover__indicator {
+    visibility: visible;
+}

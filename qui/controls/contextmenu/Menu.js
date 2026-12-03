@@ -1,5 +1,5 @@
 /**
- * A Context Menu
+ * Legacy context menu. For new integrations use qui/controls/menu/Menu.
  *
  * @module qui/controls/contextmenu/Menu
  * @author www.pcsg.de (Henning Leutz)

@@ -1,159 +1,68 @@
 # qui/controls/windows/Popup
 
-Ein Fenster / Window Layer erstellen.
+A popup opens in the center of the viewport and adapts to smaller screens. Pass content when creating it or populate it after opening.
 
-* Die Fenster sind responsive und passen sich bei kleineren Auflösungen an.
-* Die Fenster zentrieren sich in der mitte des Bildschirms
-* Die Fenster können asynchron oder synchron mit Inhalt befüllt werden
+[Popup example source](../../../examples/controls/windows/popup.js)
 
-[Beispiele](../examples/index.php?file=controls/windows/popup)
-
-
-## Ein Popup erstellen
+## Open a popup
 
 ```javascript
-
-require(['qui/controls/windows/Popup'], function(Popup)
-{
-    "use strict";
-
-    new Popup({
-        content : 'Here we can set some text'
-    }).open();
+require(['qui/controls/windows/Popup'], function (Popup) {
+    new Popup({content: 'Your changes have been saved.'}).open();
 });
-
 ```
 
-## Eigenschaften
+## Options
 
-+ maxWidth
-+ maxHeight
-+ content
-+ icon
-+ title
-+ class
+| Option | Purpose |
+|---|---|
+| `maxWidth`, `maxHeight` | Maximum dimensions in CSS pixels. The viewport limits both dimensions on smaller screens. With automatic sizing, `maxHeight: false` uses the viewport height as the limit. |
+| `content` | Initial HTML string. Use `setContent(html)` for content that arrives later. |
+| `title`, `icon` | Title bar text and optional icon (a Font Awesome class or an image path). |
+| `class` | Additional CSS classes for the popup. |
+| `buttons` | Show the bottom button bar. Defaults to `true`. |
+| `closeButton`, `closeButtonText` | Show the footer close button and customize its label. The button is visible by default. |
+| `titleCloseButton` | Show the close button in the title bar. Defaults to `true`. |
+| `backgroundClosable` | Close the popup when the user clicks its backdrop. Defaults to `true`. |
 
-+ buttons
-+ closeButton
-+ closeButtonText
-+ titleCloseButton
-+ backgroundClosable
+### autoresize {boolean}
 
-### maxWidth {integer}
+With `autoresize: true`, the popup follows the height of asynchronously loaded
+content. The viewport height and a configured `maxHeight` cap its size.
+Automatic sizing is disabled by default.
 
-Optional
-Gibt die maximale Breite des Popups an.
-Falls die maximale Breite grösser ist als die verfügbare Displaybreite, passt sich das Popup an.
+### autoResizeShrinkTolerance {number}
 
-### maxHeight {integer}
+With automatic sizing enabled, this option controls how many CSS pixels of spare
+height the popup can keep. The default is `0`. The reference is the displayed
+height. For example, a 500 px popup with a tolerance of `50` stays 500 px tall
+when the content needs 450 px. At 449 px it shrinks to 449 px. If the content
+needs more than 500 px, the popup grows up to its configured limits.
 
-Optional
-Gibt die maximale Höhe des Popups an.
-Falls die maximale Höhe grösser ist als die verfügbare Displayhöhe, passt sich das Popup an.
-
-### content {string}
-
-Optional
-Inhalt des Popup. Das Popup kann aber auch asynchron mit Inhalt befüllt werden.
-
-Zum Beispiel mit
+Use this for an asynchronously loaded form when the opening height is already
+a close estimate. To resume exact sizing before a change of view, reset the
+option before replacing the content.
 
 ```javascript
-Popup.setContent()
+popup.setAttribute('autoResizeShrinkTolerance', 0);
 ```
 
-### buttons {bool}
+## Methods
 
-Optional, Standard = true
-Sollen die unteren Buttons des Fensters angezeigt werden oder nicht.
-
-### closeButton {bool}
-
-Optional
-Den schließen Button anzeigen oder nicht anzeigen
-
-### closeButtonText {bool}
-
-Optional
-Text für den Schließen-Button
-
-### icon {string}
-
-Optional
-Bild für die Titelleiste. Es kann eine Font-Awesome CSS Klasse sein oder ein Pfad zu einem Bild.
-
-### title {string}
-
-Optional
-Text für die Titelleiste
-
-### titleCloseButton {bool}
-
-Optional
-Schließen Button oben rechts in der Titel-Leiste anzeigen -> ja / nein
-
-### class {string}
-
-Extra CSS Klasse(n) für das Popup
-
-### backgroundClosable {bool}
-
-Optional - standard = true
-Schließt sich das Fenster bei klick auf den Hintergrund?
-
-
-## Die wichtigsten Methoden
-
-+ open()
-+ close()
-+ getContent()
-+ setContent( HTML )
-+ addButton( DOMNode )
-+ openSheet()
-
-
-### open()
-
-Öffnet das Popup
-
-### close()
-
-Schließt das Popup
-
-### getContent()
-
-Gibt das Content DOMNode zurück
-
-### setContent( HTML )
-
-Setzt den Inhalt, der Inhalt muss ein String sein kann aber auch HTML beinhalten.
-
-### addButton( DOMNode )
-
-Fügt in die untere Buttonleiste ein DOMNode Element hinzu.
-
+- `open()` and `close()` open and close the popup.
+- `getContent()` returns the content DOM element. `setContent(html)` replaces its contents.
+- `addButton(element)` inserts a MooTools element or QUI button into the bottom button bar after the popup has created it.
+- `openSheet(callback)` opens a sheet inside the popup and passes its content element and the sheet to the callback.
 
 ```javascript
-
-require(['qui/controls/windows/Popup'], function(Popup)
-{
-    "use strict";
-
-    var MyPopup = new Popup({
-        content : 'Here we can set some text'
+require(['qui/controls/windows/Popup'], function (Popup) {
+    const popup = new Popup({content: 'Print this summary?'});
+    popup.open(function () {
+        popup.addButton(new Element('button', {
+            type: 'button',
+            text: 'Print',
+            events: {click: () => window.print()}
+        }));
     });
-
-    MyPopup.addButton(
-        new Element('div', {
-            'class' : 'btn btn-green'
-            html    : 'submit',
-            styles  : {
-                width : 150
-            }
-        })
-    );
 });
-
 ```
-
-
