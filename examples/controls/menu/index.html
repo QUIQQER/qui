@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menübeispiele · QUI</title>
+    <link rel="stylesheet" href="../../../extend/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="navigation.css">
+    <style>
+        :root { color-scheme: light dark; font: 100%/1.5 system-ui, sans-serif; }
+        body { max-width: 48rem; margin: clamp(2rem, 9vh, 6rem) auto; padding: 0 1.25rem; }
+        main { display: grid; gap: 1.25rem; }
+        h1, p { margin: 0; }
+        h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.1; letter-spacing: -.035em; }
+        p { max-width: 40rem; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+        .actions > button { padding: .5rem .875rem; border: 0; border-radius: .5rem; color: var(--qui-colors-primary-contrast, light-dark(#fff, #18212b)); background: var(--qui-colors-primary, light-dark(#395d80, #b0c9df)); font: inherit; cursor: pointer; }
+        button:focus-visible, tr:focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+        section { display: grid; gap: .75rem; min-width: 0; }
+        h2 { margin: 0; font-size: 1.25rem; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: .5rem; text-align: start; }
+        thead th { border-bottom: 1px solid GrayText; font-size: .875rem; }
+        tbody tr { cursor: context-menu; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, Canvas); }
+        tbody th { font-weight: 500; overflow-wrap: anywhere; }
+        tbody small { display: block; font-weight: 400; color: light-dark(#515762, #bec4cf); }
+        td:last-child, th:last-child { width: 1%; text-align: end; }
+        .file-actions { min-width: 44px; min-height: 44px; border: 0; border-radius: .5rem; background: color-mix(in srgb, CanvasText 8%, Canvas); color: inherit; font: bold 1.25rem/1 system-ui; cursor: pointer; }
+        .photo-actions { --qui-popover-gap: 0.5rem; }
+        output:empty { display: none; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Menübeispiele</h1>
+    <section aria-labelledby="navigation">
+        <h2 id="navigation">Kontonavigation</h2>
+        <div class="demo-navigations">
+            <nav class="demo-nav" aria-label="Angemeldete Benutzer">
+                <strong>Angemeldet</strong>
+                <a href="#files">Dateien</a>
+                <button type="button" class="demo-avatar" data-name="account" aria-label="Konto von Nora Weber">
+                    <img src="avatar.png" width="44" height="44" alt="">
+                </button>
+            </nav>
+            <nav class="demo-nav" aria-label="Gäste">
+                <strong>Gastansicht</strong>
+                <a href="#files">Dateien</a>
+                <button type="button" class="demo-avatar" data-name="guest" aria-label="Gastmenü öffnen">
+                    <span class="icon-user" aria-hidden="true"></span>
+                </button>
+            </nav>
+        </div>
+        <template id="account-header">
+            <div class="demo-identity">
+                <img src="avatar.png" width="44" height="44" alt="">
+                <div><strong>Nora Weber</strong><span class="text-muted">nora.weber@example.org</span></div>
+            </div>
+            <div role="separator"></div>
+        </template>
+        <p id="registrierung" class="demo-result" data-name="account-result" role="status"></p>
+    </section>
+    <section aria-labelledby="editorial">
+        <h2 id="editorial">Redaktionsplan</h2>
+        <div class="actions"><button type="button" data-name="approvals">Freigaben öffnen</button></div>
+        <template id="approval-header">
+            <div class="demo-approval">
+                <strong>Septemberausgabe</strong>
+                <label>4 von 6 Beiträgen freigegeben <progress value="4" max="6"></progress></label>
+            </div>
+        </template>
+        <p class="demo-result" data-name="approval-result" role="status"></p>
+    </section>
+    <section aria-labelledby="buttons">
+        <h2 id="buttons">Buttons vergleichen</h2>
+        <p>Beide Buttons öffnen die Aktionen für den Redaktionsplan ohne Dateikopf.
+            Unter „Exportieren“ können Sie ein Format auswählen. Mit I rufen Sie die Dateiinformationen auf.</p>
+        <div class="actions"><button type="button" data-name="actions">Aktionen</button><span data-name="quiButton"></span></div>
+    </section>
+    <section aria-labelledby="files">
+        <h2 id="files">Dateimenüs ausprobieren</h2>
+        <p>Tippen Sie bei einer Datei auf „…“, klicken Sie mit der rechten Maustaste auf die Zeile
+            oder drücken Sie in der fokussierten Zeile Umschalt+F10. Ein angezeigter Buchstabe löst
+            die Aktion in der geöffneten Menüebene aus. Die Beispieldateien bleiben dabei erhalten.</p>
+        <table aria-labelledby="files">
+            <thead><tr><th scope="col">Datei</th><th scope="col">Aktionen</th></tr></thead>
+            <tbody>
+                <tr data-name="file" data-menu="document" tabindex="0" aria-haspopup="menu">
+                    <th scope="row"><span class="filename">Redaktionsplan.pdf</span><small>Export in drei Ebenen, Formatauswahl und gesperrtes Löschen. Mit Kürzeln.</small></th>
+                    <td><button class="file-actions" type="button" aria-label="Aktionen für Redaktionsplan.pdf">…</button></td>
+                </tr>
+                <tr data-name="file" data-menu="note" tabindex="0" aria-haspopup="menu">
+                    <th scope="row"><span class="filename">Notiz.txt</span><small>Drei Aktionen ohne Trennlinien und Kürzel.</small></th>
+                    <td><button class="file-actions" type="button" aria-label="Aktionen für Notiz.txt">…</button></td>
+                </tr>
+                <tr data-name="file" data-menu="photo" tabindex="0" aria-haspopup="menu">
+                    <th scope="row"><span class="filename">Teamfoto.jpg</span><small>Drei Aktionen mit den Kürzeln V, K und L. Löschen lässt sich gefahrlos ausprobieren.</small></th>
+                    <td><button class="file-actions" type="button" aria-label="Aktionen für Teamfoto.jpg">…</button></td>
+                </tr>
+                <tr data-name="file" data-menu="note" tabindex="0" aria-haspopup="menu">
+                    <th scope="row"><span class="filename">Gesprächsnotizen zur gemeinsamen Planung der nächsten Redaktionssitzung im September.txt</span><small>Dasselbe kurze Menü wie bei Notiz.txt, mit langem Dateinamen im Kopf.</small></th>
+                    <td><button class="file-actions" type="button" aria-label="Aktionen für Gesprächsnotizen zur gemeinsamen Planung der nächsten Redaktionssitzung im September.txt">…</button></td>
+                </tr>
+                <tr data-name="file" data-menu="archive" tabindex="0" aria-haspopup="menu">
+                    <th scope="row"><span class="filename">Projektarchiv_Redaktionsplanung_Jahresrueckblick_Freigabeunterlagen_Endfassung.zip</span><small>Drei Untermenüs für Entpacken, Weitergeben und Versionen. Das Menü hat bis zu vier Ebenen.</small></th>
+                    <td><button class="file-actions" type="button" aria-label="Aktionen für Projektarchiv_Redaktionsplanung_Jahresrueckblick_Freigabeunterlagen_Endfassung.zip">…</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <output data-name="result" aria-live="polite"></output>
+    <a href="example.js">JavaScript-Beispiel ansehen</a>
+    <a href="navigation.js">JavaScript für die Navigationsbeispiele ansehen</a>
+</main>
+<script src="../../../qui/lib/mootools-core.js"></script>
+<script src="../../../qui/lib/mootools-more.js"></script>
+<script src="../../../qui/lib/moofx.js"></script>
+<script src="../../../qui/lib/requirejs.js"></script>
+<script>
+    require.config({baseUrl: '../../../', map: {'*': {css: 'qui/lib/css', text: 'qui/lib/text'}}});
+</script>
+<script src="example.js"></script>
+<script src="navigation.js"></script>
+</body>
+</html>

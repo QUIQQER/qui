@@ -217,6 +217,12 @@ DOM or size change, call `refreshCloseButtonPosition()` to request a new scan.
 Browsers without `ResizeObserver` still react to DOM changes, loaded media and
 window resize events; call this method for other layout changes in those browsers.
 
+## Action and selection menus
+
+Use [the accessible menu](qui/controls/menu/Menu.md) for new dropdowns and
+context actions. The [example](examples/controls/menu/index.html) covers
+HTML buttons, QUI buttons and context clicks.
+
 ## Complete example
 
 ```html
