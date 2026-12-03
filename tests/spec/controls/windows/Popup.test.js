@@ -47,6 +47,15 @@ describe('qui/controls/windows/Popup autoresize', function() {
         }
     });
 
+    it('does not deliver a late open event after cancellation', async function() {
+        let opened = false;
+        Win = new Popup({events: {onOpen: () => { opened = true; }}});
+        const opening = Win.open();
+        await Win.close();
+        await opening;
+        expect(opened).toBe(false);
+    });
+
     it('preserves the fixed height and DOM structure when disabled', async function() {
         await open({autoresize: false, maxHeight: 300, content: content(30)});
         expect(Math.round(height())).toBe(Math.min(300, window.innerHeight));

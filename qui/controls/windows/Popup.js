@@ -458,6 +458,7 @@ define('qui/controls/windows/Popup', needle, function(
             });
 
             const dialog = this.getElm();
+            this.$openingDialog = dialog;
             if (!dialog.hasAttribute('aria-label')
                 && !dialog.hasAttribute('aria-labelledby')
                 && dialog.contains(this.$TitleText)
@@ -479,7 +480,16 @@ define('qui/controls/windows/Popup', needle, function(
             return new Promise(function(resolve) {
 
                 var execute = (function() {
+                    if (this.$openingDialog !== dialog) {
+                        resolve();
+                        return;
+                    }
+
                     this.resize(true, function() {
+                        if (this.$openingDialog !== dialog || !dialog.isConnected) {
+                            resolve();
+                            return;
+                        }
 
                         this.fireEvent('open', [this]);
 
@@ -679,6 +689,7 @@ define('qui/controls/windows/Popup', needle, function(
          * @return {Promise}
          */
         close: function() {
+            this.$openingDialog = null;
             this.$releaseDialogFocus();
             this.$stopAutoResize();
 
