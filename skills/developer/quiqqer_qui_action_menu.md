@@ -36,4 +36,5 @@ On a focusable row, handle `contextmenu` with `event.preventDefault()` and `menu
 - [Interactive menu page](../../examples/controls/menu/index.html) — open `/packages/bin/qui/examples/controls/menu/index.html` in a QUIQQER installation.
 - [File actions](../../examples/controls/menu/example.js) — native and QUI buttons, right-click, shortcut keys, selection and nested levels.
 - [Navigation examples](../../examples/controls/menu/navigation.js) — guest actions, an account menu with avatar, and a custom informational header.
+- [Render the Frontend Users account icon in PHP and Smarty](https://dev.quiqqer.com/quiqqer/frontend-users/-/blob/next-2.x/docs/account-icon.md#template-integration) to use the current session's identity and permitted account links in a template.
 - [API reference](../../qui/controls/menu/Menu.md) — options, extension points, appearance, placement and focus.
