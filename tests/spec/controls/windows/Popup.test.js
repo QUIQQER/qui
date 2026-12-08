@@ -63,6 +63,19 @@ describe('qui/controls/windows/Popup autoresize', function() {
         expect(Win.$autoResizeObserver).toBeNull();
     });
 
+    it('keeps overflowing content scrollable when autoresize is disabled on open', async function() {
+        Win = new Popup({
+            autoresize: true, maxHeight: 240, content: content(640),
+            events: {onOpen: () => Win.setAttribute('autoresize', false)}
+        });
+        await Win.open();
+        const scroll = Win.getContent().parentElement;
+        await waitFor(() => getComputedStyle(scroll).overflowY === 'auto');
+        expect(scroll.scrollHeight).toBeGreaterThan(scroll.clientHeight);
+        scroll.scrollTop = 100;
+        expect(scroll.scrollTop).toBe(100);
+    });
+
     it('fits short content including title and padding', async function() {
         await open({content: content(50)});
         expect(Math.round(height())).toBe(130);
