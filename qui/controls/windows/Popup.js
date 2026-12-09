@@ -136,6 +136,7 @@ define('qui/controls/windows/Popup', needle, function(
             this.$autoResizeFrame = null;
             this.$autoResizeActive = false;
             this.$autoResizeAnimating = false;
+            this.$autoResizeSequence = 0;
 
             this.Background = new Background();
             this.Loader = new Loader();
@@ -159,6 +160,7 @@ define('qui/controls/windows/Popup', needle, function(
 
             this.$__scrollDelay = FunctionsUtils.debounce(function() {
                 self.$scroll = false;
+                self.$queueAutoResize();
             }, 300);
 
             this.$__scrollSpy = function() {
@@ -535,7 +537,11 @@ define('qui/controls/windows/Popup', needle, function(
                 return this.open(callback);
             }
 
+            const sequence = ++this.$autoResizeSequence;
             this.$autoResizeAnimating = this.getAttribute('autoresize');
+            if (this.$autoResizeAnimating) {
+                this.$Elm.classList.add('qui-window-popup--sizing');
+            }
             this.fireEvent('resizeBegin', [this]);
 
             var self = this,
@@ -584,6 +590,11 @@ define('qui/controls/windows/Popup', needle, function(
                     top: document.body.getStyle('top').toInt() * -1,
                     width: doc_size.x
                 });
+            }
+
+            // Fade in at the measured size. Later content changes can still animate.
+            if (this.$autoResizeAnimating && !this.$Elm.style.height) {
+                this.$Elm.setStyles({height, top, left});
             }
 
             // content height
@@ -644,8 +655,10 @@ define('qui/controls/windows/Popup', needle, function(
                 }, 300);
 
             }.bind(this)).then(() => {
-                this.$autoResizeAnimating = false;
-                this.$queueAutoResize();
+                if (sequence === this.$autoResizeSequence) {
+                    this.$autoResizeAnimating = false;
+                    this.$queueAutoResize();
+                }
             });
         },
 
@@ -1012,15 +1025,30 @@ define('qui/controls/windows/Popup', needle, function(
          * Coalesce content changes and wait for an ongoing window animation to finish.
          */
         $queueAutoResize: function() {
-            if (!this.$autoResizeActive || !this.getAttribute('autoresize') ||
-                this.$autoResizeFrame !== null || this.$autoResizeAnimating) {
+            if (!this.$autoResizeActive || this.$autoResizeAnimating || this.$autoResizeFrame !== null) {
                 return;
+            }
+
+            const scroll = this.$Content.parentElement;
+            if (this.getAttribute('autoresize') && !this.$scroll && !this.$resizing
+                && Math.abs(this.$Elm.getBoundingClientRect().height - this.getOpeningHeight()) >= 1) {
+                // Hide the transient bar before paint, preserving the observed width until the next frame.
+                if (scroll.offsetWidth > scroll.clientWidth) {
+                    scroll.style.setProperty('--_qui-popup-sizing-width', scroll.clientWidth + 'px');
+                }
+                this.$Elm.classList.add('qui-window-popup--sizing');
             }
 
             this.$autoResizeFrame = window.requestAnimationFrame(() => {
                 this.$autoResizeFrame = null;
 
-                if (!this.$autoResizeActive || !this.$opened || !this.$Elm || this.$resizing) {
+                if (!this.$autoResizeActive || !this.$opened || !this.$Elm || this.$autoResizeAnimating) {
+                    return;
+                }
+
+                scroll.style.removeProperty('--_qui-popup-sizing-width');
+                if (!this.getAttribute('autoresize') || this.$resizing || this.$scroll) {
+                    this.$Elm.classList.remove('qui-window-popup--sizing');
                     return;
                 }
 
@@ -1028,6 +1056,8 @@ define('qui/controls/windows/Popup', needle, function(
 
                 if (Math.abs(this.$Elm.getBoundingClientRect().height - height) >= 1) {
                     this.resize();
+                } else {
+                    this.$Elm.classList.remove('qui-window-popup--sizing');
                 }
             });
         },
@@ -1037,6 +1067,10 @@ define('qui/controls/windows/Popup', needle, function(
          */
         $stopAutoResize: function() {
             this.$autoResizeActive = false;
+            this.$autoResizeSequence++;
+            this.$autoResizeAnimating = false;
+            this.$Elm?.classList.remove('qui-window-popup--sizing');
+            this.$Content?.parentElement?.style.removeProperty('--_qui-popup-sizing-width');
 
             if (this.$autoResizeObserver) {
                 this.$autoResizeObserver.disconnect();

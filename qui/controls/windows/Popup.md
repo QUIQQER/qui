@@ -28,7 +28,9 @@ require(['qui/controls/windows/Popup'], function (Popup) {
 ### autoresize {boolean}
 
 With `autoresize: true`, the popup follows the height of asynchronously loaded
-content. The viewport height and a configured `maxHeight` cap its size.
+content. It opens at the measured height and hides its scrollbars during height
+animations. Scrolling is available once the content exceeds the final height.
+The viewport height and a configured `maxHeight` cap its size.
 Automatic sizing is disabled by default.
 
 ### autoResizeShrinkTolerance {number}

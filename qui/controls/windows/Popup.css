@@ -126,6 +126,11 @@
     width: 100%;
 }
 
+.qui-window-popup--sizing > .qui-window-popup-scroll {
+    max-width: var(--_qui-popup-sizing-width, 100%);
+    overflow: hidden;
+}
+
 .qui-window-popup-autoresize > .qui-window-popup-scroll > .qui-window-popup-content {
     display: flow-root;
     float: none;
